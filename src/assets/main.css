@@ -1,0 +1,52 @@
+/*
+  Copyright (c) 2026 Ing. Alexis Salvador Herrera Garcia, DTM
+  Licensed under MIT License
+*/
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Variables base (UX/UI del POS) */
+:root {
+  /* Primarios */
+  --color-primary: #f97316;
+  --color-primary-dark: #ea580c;
+  --color-secondary: #1e293b;
+
+  /* Semánticos */
+  --color-success: #22c55e;
+  --color-warning: #eab308;
+  --color-danger: #ef4444;
+  --color-info: #3b82f6;
+
+  /* Estados de mesa */
+  --mesa-disponible: #22c55e;
+  --mesa-ocupada: #ef4444;
+  --mesa-cuenta: #eab308;
+  --mesa-limpiar: #a855f7;
+
+  /* Neutros */
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --color-text: #1e293b;
+  --color-text-muted: #64748b;
+  
+  /* Variables para VersionInfo */
+  --secondary-color: #6b7280;
+  --accent-color: #f10036;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased;
+}
+
+#app {
+  min-height: 100%;
+}
