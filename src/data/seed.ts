@@ -554,6 +554,26 @@ export const configuracion: ConfiguracionNegocio = {
   tiempoEstimadoDelivery: 45,
 }
 
+/** Garantiza catálogo mínimo para login aunque `pos_initialized` sea true y falten solo sucursales/usuarios. */
+export function ensureRestauranteLoginCatalog(): void {
+  const read = <T,>(key: string): T[] => {
+    try {
+      const raw = localStorage.getItem(key)
+      if (!raw) return []
+      const p = JSON.parse(raw)
+      return Array.isArray(p) ? p : []
+    } catch {
+      return []
+    }
+  }
+  if (read<Sucursal>('pos_sucursales').length === 0) {
+    localStorage.setItem('pos_sucursales', JSON.stringify(sucursales))
+  }
+  if (read<Usuario>('pos_usuarios').length === 0) {
+    localStorage.setItem('pos_usuarios', JSON.stringify(usuarios))
+  }
+}
+
 export function initializeData(): void {
   // Verificar si las sucursales existen, si no, inicializar
   const existingSucursales = localStorage.getItem('pos_sucursales')
@@ -588,4 +608,5 @@ export function initializeData(): void {
     // eslint-disable-next-line no-console
     console.log('✅ Sucursales disponibles:', sucursales.map((s) => s.nombre).join(', '))
   }
+  ensureRestauranteLoginCatalog()
 }

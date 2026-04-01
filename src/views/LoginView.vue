@@ -98,7 +98,22 @@ function onSubmit(): void {
           </button>
         </form>
 
-        <div class="mt-6 flex justify-center">
+        <div class="mt-6 p-4 bg-primary-50 rounded-lg text-sm text-primary-900 border border-orange-100">
+          <p class="font-semibold mb-2">Credenciales de prueba:</p>
+          <ul class="space-y-1 text-xs leading-relaxed text-primary-800">
+            <li>Admin: admin / admin123</li>
+            <li>Gerente Centro: gerente1 / gerente123</li>
+            <li>Gerente Norte: gerente2 / gerente123</li>
+            <li>Cajero Centro: cajero1 / cajero123</li>
+            <li>Cajero Norte: cajero2 / cajero123</li>
+            <li>Mesero: mesero1 / mesero123</li>
+            <li>Cocina: cocina1 / cocina123</li>
+            <li>Delivery: delivery1 / delivery123</li>
+          </ul>
+          <p class="mt-2 text-xs text-primary-700/90">Selecciona la sucursal <strong>Centro</strong> o <strong>Norte</strong> según el usuario.</p>
+        </div>
+
+        <div class="mt-4 flex justify-center">
           <VersionInfo />
         </div>
         <div class="mt-2 text-center text-xs text-slate-500">
